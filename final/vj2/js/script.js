@@ -31,6 +31,61 @@ let layerLength = 50;
 
 let song = undefined;
 
+const introLyrics = "Why the tragic end? Why the broken soul? Why the tragic end? No one left to hold";
+
+
+const lyrics = [
+  [
+    "Why the tragic end?",
+    "Why the broken soul?",
+    "Why the tragic end?",
+    "No one left to hold"
+  ],
+  [
+    "If you have seen",
+    "The flicker of my soul",
+    "Then hold me close",
+    "If you can tell",
+    "This worn and broken shell",
+    "Then give me back a dream",
+    "I want this heart to lose control"
+  ],
+  [
+    "Follow me down",
+    "Crash into cause and fate",
+    "When blood runs like a river",
+    "I'm my own",
+    "Follow me down",
+    "Crash into cause and fate",
+    "If you still love me",
+    "Then don't forget my bones"
+  ],
+  [
+    "Don't you pity me",
+    "Don't try to save me",
+    "Don't expose me",
+    "Don't define me",
+    "That means nothing",
+    "You'll understand",
+    "Don't ask me anymore",
+    "That's just who I am",
+    "Don't you pity me",
+    "Don't try to save me",
+    "Don't expose me",
+    "Don't define me",
+    "That means nothing",
+    "You'll understand",
+    "Don't ask me anymore",
+    "That's just who I am"
+  ]
+]
+
+// control what to be displayed
+let tvSignal = true;
+let tvTransparency = 1;
+
+let intro = false;
+
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
@@ -40,8 +95,9 @@ async function setup() {
     initColors();
     //initMaps();
     noCursor();
+    frameRate(5); 
 
-    song = await loadSound(`assets/sounds/DOUDOU - A Rusty Dream.mp3`);
+    song = await loadSound(`assets/sounds/DOUDOU-A_Rusty_Dream.mp3`);
 }
 
 /**
@@ -49,7 +105,15 @@ async function setup() {
 */
 function draw() {
     background("#000000");
-    simple();
+    if(tvSignal)
+    {
+        drawTvSignal(tvTransparency);
+    }
+    if(intro)
+    {
+        drawIntro()
+    }
+    //simple();
     //simple2();
     //drawLetters();
 }
@@ -154,14 +218,59 @@ function simple2() {
     ty += 0.01;
 }
 
+function drawTvSignal(transparency = 1)
+{
+    push();
+    fill(0, 0, 100, transparency);
+    textSize(1)
+    for (let i = 0; i < width; i+=2){
+        for (let j = 0; j<height; j+= 10)
+        {
+            text(symbolsToUse[floor(random(symbolsToUse.length))], i+random(-3,3), j+random(-3,3));
+        }
+    }
+    pop();
+}
+
+let introIndex = 1;
+let tIntro = 0;
+function drawIntro()
+{
+    push();
+    let letterX = 50;
+    let letterY = 20;
+    for(let i = 0; i < introIndex && i < introLyrics.length; i++)
+    {
+        const scale = 0.05; 
+        const n = noise(i * scale, i * scale, tIntro);
+        fill(map(n, 0.2, 0.8, 100, 360), 50, 100);
+        textSize(random(10, 20));
+        text(introLyrics[i], letterX,  letterY);
+        
+        letterX = random() < 0.5 ? letterX+n*50 : letterX-n*5 ;
+        letterY = random() < 0.5 ? letterY+n*50: letterY ;
+
+        tIntro += 0.001;
+    }
+    pop();
+    introIndex++;
+}
+
 /**
  * Key input reactions
  */
 function keyPressed() {
     userStartAudio();
+    // start playing the song when space pressed
     if(key === ' ')
     {
         song.play();
+    }
+    //play intro text
+    if(key === 'i')
+    {
+        tvTransparency = 0.7;
+        intro = true;
     }
 }
 
