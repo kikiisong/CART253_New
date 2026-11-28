@@ -6,6 +6,11 @@
  * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
  */
 
+
+//TODO: play sound control
+//TODO: add keyboard control, test song + visual flow
+//TODO: add drums
+//TODO: align drum + visual
 "use strict";
 
 const symbolsToUse = " \\x._/[]";
@@ -24,16 +29,19 @@ let strokeAngle = 0;
 let layerAngle = 0;
 let layerLength = 50;
 
+let song = undefined;
 
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
-function setup() {
+async function setup() {
     createCanvas(800, 800);
     angleMode(DEGREES)
     initColors();
     //initMaps();
     noCursor();
+
+    song = await loadSound(`assets/sounds/DOUDOU - A Rusty Dream.mp3`);
 }
 
 /**
@@ -144,6 +152,17 @@ function simple2() {
 
     tx += 0.01;
     ty += 0.01;
+}
+
+/**
+ * Key input reactions
+ */
+function keyPressed() {
+    userStartAudio();
+    if(key === ' ')
+    {
+        song.play();
+    }
 }
 
 //To Do: let input decides which ascii letter
