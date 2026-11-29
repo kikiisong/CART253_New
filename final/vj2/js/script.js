@@ -7,10 +7,13 @@
  */
 
 
-//TODO: play sound control
-//TODO: add keyboard control, test song + visual flow
+//done TODO: play sound control
+//in progress TODO: add keyboard control, test song + visual flow
+//subtask: simple2 for chorus
 //TODO: add drums
 //TODO: align drum + visual
+//TODO: HTML darker bg with song info (to remove white background behind the square)
+
 "use strict";
 
 const symbolsToUse = " \\x._/[]";
@@ -24,14 +27,19 @@ let colorMap = undefined;
 let cols, rows;
 let length;
 
-let angle = 0;
-let strokeAngle = 0;
-let layerAngle = 0;
-let layerLength = 50;
-
 let song = undefined;
 
 const introLyrics = "Why the tragic end? Why the broken soul? Why the tragic end? No one left to hold";
+const verseEN = ["If you have seen The flicker of my soul Then hold me close",
+    "If you can tell This worn and broken shell Then give me back a dream",
+    "I want this heart to lose control"
+  ];
+const verseCN = ["若你看见过 我闪烁着的魂魄 请你拥抱我",
+    "若你认出我 破旧不堪的躯壳 请赐给我一个梦",
+    "我要这颗心继续失控"
+  ];
+
+const preChorusCN = ["随我去坠落 去撞向因果","当血流成一条河","我属于我","随我去坠落","去撞向因果","如果你爱我","那就别忘记我的骨骼"];
 
 
 const lyrics = [
@@ -84,7 +92,8 @@ const lyrics = [
 let tvSignal = true;
 let tvTransparency = 1;
 
-let intro = false;
+let isIntro = false;
+let isVerse = false;
 
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
@@ -95,7 +104,7 @@ async function setup() {
     initColors();
     //initMaps();
     noCursor();
-    frameRate(5); 
+    //frameRate(5); 
 
     song = await loadSound(`assets/sounds/DOUDOU-A_Rusty_Dream.mp3`);
 }
@@ -109,11 +118,13 @@ function draw() {
     {
         drawTvSignal(tvTransparency);
     }
-    if(intro)
+    if(isIntro)
     {
         drawIntro()
+    }if(isVerse){
+        drawVerse();
     }
-    //simple();
+    
     //simple2();
     //drawLetters();
 }
@@ -152,14 +163,25 @@ function drawLetters() {
     pop();
 }
 
-// Based on Op Art No.3 by Pippin
-function simple() {
+let angle = 0;
+let strokeAngle = 0;
+let layerAngle = 0;
+let layerLength = 50;
+let verseIndex = 0;
+// Based on Op Art No.3 by Pippin Barr
+function drawVerse() {
     push();
     translate(width / 2, height / 2);
+    rotate(angle * 2 + 0.05);
     textSize(20);
 
-    layerLength = map(cos(layerAngle), -1, 1, 1, 50);
-    for (let layer = 0; layer < width / layerLength; layer++) {
+    let langIndex = 0;
+    // farthest distance from the center that can still be on the canvas
+    const maxRadius = ((TWO_PI / 0.5) % TWO_PI === 0) ? width / 2 : dist(0, 0, width / 2, height / 2);
+
+    const minLength = maxRadius / 120;   // sets the max layer count to 100
+    const layerLength = map(cos(layerAngle), -1, 1, minLength, 15);
+    for (let layer = 0; layer < floor(maxRadius / layerLength); layer++) {
         const x = layer * layerLength;
         const y = 0;
         for (let spoke = 0; spoke < 1; spoke++) {
@@ -167,16 +189,20 @@ function simple() {
             //stroke(map(spoke, 0, 200, 0, 100))
             //strokeWeight(map(sin(strokeAngle), -1, 1, 0.5, 5));
             //line(x, y, x + layerLength, y);
-            fill(random(360), 100, 100);
+            //fill(random(360), 100, 100);
+            const scale = 0.05; 
+            const n = noise(layer * scale, layer * scale, tIntro);
+            fill(map(n, 0.2, 0.8, 100, 360), 50, 100, map(layer, 0, width/layerLength, 0, 1));
             //text(symbolsToUse[floor(random(symbolsToUse.length))], spoke, spoke);
             //text('/', x - txtGap * spoke, y - txtGap * spoke);
-            text('.', x + txtGap * spoke, y + txtGap * spoke);
+            //text(langIndex === 0? verseEN[verseIndex]:verseCN[verseIndex], x + txtGap * spoke, y + txtGap * spoke);
+            text(preChorusCN[verseIndex], x + txtGap * spoke, y + txtGap * spoke);
             pop();
             // 200 makes cool spiral, 2 makes cool fan
-            rotate(TWO_PI / 2);
+            rotate(TWO_PI / 0.5);
+            langIndex = 1 - langIndex;
         }
     }
-    rotate(angle * 2 + 0.05);
 
     pop();
 
@@ -256,6 +282,15 @@ function drawIntro()
     introIndex++;
 }
 
+function reset()
+{
+    isIntro = false;
+    tvSignal = false; 
+    tvTransparency = 1;
+    isVerse = false;
+    verseIndex = 0;
+}
+
 /**
  * Key input reactions
  */
@@ -270,7 +305,19 @@ function keyPressed() {
     if(key === 'i')
     {
         tvTransparency = 0.7;
-        intro = true;
+        isIntro = true;
+    }
+    if(key === 'v')
+    {
+        reset();
+        isVerse = true;
+    }
+    if(key === '+')
+    {
+        if(isVerse && verseIndex < verseEN.length - 1 )
+        {
+            verseIndex++;
+        }
     }
 }
 
