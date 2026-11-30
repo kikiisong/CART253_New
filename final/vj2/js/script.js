@@ -39,8 +39,44 @@ const verseCN = ["若你看见过 我闪烁着的魂魄 请你拥抱我",
     "我要这颗心继续失控"
   ];
 
-const preChorusCN = ["随我去坠落 去撞向因果","当血流成一条河","我属于我","随我去坠落","去撞向因果","如果你爱我","那就别忘记我的骨骼"];
+const preChorusCN = ["随我去坠落","去撞向因果","当血流成一条河","我属于我","随我去坠落","去撞向因果","如果你爱我","那就别忘记我的骨骼"];
 
+const chorusCN = ["就别怜悯我",
+  "别试着救我",
+  "就别拆穿我",
+  "请别定义我",
+  "那不算什么",
+  "你会明白的",
+  "别再问我了",
+  "那就是我了",
+  "就别怜悯我",
+  "别试着救我",
+  "就别拆穿我",
+  "请别定义我",
+  "那不算什么",
+  "你会明白的",
+  "别再问我了",
+  "那就是我了"];
+
+  const chorusEN = [
+    "Don't you pity me",
+    "Don't try to save me",
+    "Don't expose me",
+    "Don't define me",
+    "That means nothing",
+    "You'll understand",
+    "Don't ask me anymore",
+    "That's just who I am",
+    "Don't you pity me",
+    "Don't try to save me",
+    "Don't expose me",
+    "Don't define me",
+    "That means nothing",
+    "You'll understand",
+    "Don't ask me anymore",
+    "That's just who I am"
+  ];
+ 
 
 const lyrics = [
   [
@@ -94,6 +130,8 @@ let tvTransparency = 1;
 
 let isIntro = false;
 let isVerse = false;
+;et isPreChorus = false;
+let isChorus = false;
 
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
@@ -124,8 +162,10 @@ function draw() {
     }if(isVerse){
         drawVerse();
     }
-    
-    //simple2();
+    if(isChorus)
+    {
+        wing();
+    }
     //drawLetters();
 }
 
@@ -198,7 +238,7 @@ function drawVerse() {
             //text(langIndex === 0? verseEN[verseIndex]:verseCN[verseIndex], x + txtGap * spoke, y + txtGap * spoke);
             text(preChorusCN[verseIndex], x + txtGap * spoke, y + txtGap * spoke);
             pop();
-            // 200 makes cool spiral, 2 makes cool fan
+            // 200 makes cool spiral, 2 makes cool fan (with spoke = 200)
             rotate(TWO_PI / 0.5);
             langIndex = 1 - langIndex;
         }
@@ -213,35 +253,45 @@ function drawVerse() {
 
 let tx = 0;
 let ty = 0;
-let x = 0;
-let y = 0;
+let x = 10;
+let y = 200;
+let chorusIndex = 0;
+let wingTime = 0;
 
-function simple2() {
+function wing() {
     push();
 
-    fill(random(360), 100, 100);
+    //fill(random(360), 100, 100);
     textSize(30);
     //x += noise(tx + 100) * txtGap;
         //y += noise(ty + 100) * txtGap;
         //text('.', x, y);
         x=10;
         y=200;
-    for (let i = 0; i < 50; i++) {
+        const scale = 0.05; 
+    for (let i = 0; i < 30; i++) {
         x = x+noise(tx + 0.05) * txtGap;
+        const a = wingTime + i * 10;  
+        const n = noise(i * scale, i * scale, tx);
+            fill(map(n, 0.2, 0.8, 100, 360), 50, 100);
         //y = y+noise(ty + 0.05) * txtGap;
         //text('.', x, y);
         //x+=random(20);
         //y+=random(50);
         // change to tan to see different visuals
-        x+= map(sin(angle), 1, -1, 1, 60);
-        y+= map(cos(angle), 1, -1, -30, 30);
-        text('/', x, y)
+        x+= map(sin(a), 1, -1, 1, 60) + n * 50;
+        y+= map(cos(a), 1, -1, -30, 30 + n*50);
+        text(chorusCN[chorusIndex][i%chorusCN[chorusIndex].length], x, y);
+        push();
+        textSize(20);
+        text(chorusEN[chorusIndex][i%chorusEN[chorusIndex].length], x, y+300);
+        pop();
         angle += 10;
     }
     pop();
 
-    tx += 0.01;
-    ty += 0.01;
+    wingTime += 100;
+    tx += 0.001;
 }
 
 function drawTvSignal(transparency = 1)
@@ -285,7 +335,7 @@ function drawIntro()
 function reset()
 {
     isIntro = false;
-    tvSignal = false; 
+    //tvSignal = false; 
     tvTransparency = 1;
     isVerse = false;
     verseIndex = 0;
@@ -301,23 +351,42 @@ function keyPressed() {
     {
         song.play();
     }
+    if(key === 't')
+    {
+        tvSignal = !tvSignal;
+    }
     //play intro text
     if(key === 'i')
     {
         tvTransparency = 0.7;
-        isIntro = true;
+        introIndex = 1;
+        isIntro = !isIntro;
     }
     if(key === 'v')
     {
         reset();
-        isVerse = true;
+        isVerse = !isVerse;
     }
     if(key === '+')
     {
-        if(isVerse && verseIndex < verseEN.length - 1 )
+        if(isVerse && verseIndex < verseCN.length - 1 )
         {
             verseIndex++;
         }
+        if(isChorus && chorusIndex < chorusCN.length - 1 )
+        {
+            chorusIndex++;
+        }
+    }
+    if(key === 'p')
+    {
+        reset();
+        isPreChorus = !isPreChorus;
+    }
+    if(key === 'c')
+    {
+        reset();
+        isChorus = !isChorus;
     }
 }
 
