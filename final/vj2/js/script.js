@@ -30,16 +30,29 @@ let length;
 let song = undefined;
 
 const introLyrics = "Why the tragic end? Why the broken soul? Why the tragic end? No one left to hold";
-const verseEN = ["If you have seen The flicker of my soul Then hold me close",
-    "If you can tell This worn and broken shell Then give me back a dream",
+const verseEN = [
+    "If you have seen",
+    "The flicker of my soul",
+    "Then hold me close",
+    "If you can tell",
+    "This worn and broken shell",
+    "Then give me back a dream",
     "I want this heart to lose control"
   ];
-const verseCN = ["若你看见过 我闪烁着的魂魄 请你拥抱我",
-    "若你认出我 破旧不堪的躯壳 请赐给我一个梦",
+const verseCN = ["若你看见过", "我闪烁着的魂魄","请你拥抱我",
+    "若你认出我","破旧不堪的躯壳","请赐给我一个梦",
     "我要这颗心继续失控"
   ];
 
 const preChorusCN = ["随我去坠落","去撞向因果","当血流成一条河","我属于我","随我去坠落","去撞向因果","如果你爱我","那就别忘记我的骨骼"];
+const preChorusEN = ["Follow me down",
+    "Crash into cause and fate",
+    "When blood runs like a river",
+    "I'm my own",
+    "Follow me down",
+    "Crash into cause and fate",
+    "If you still love me",
+    "Then don't forget my bones"]
 
 const chorusCN = ["就别怜悯我",
   "别试着救我",
@@ -130,7 +143,7 @@ let tvTransparency = 1;
 
 let isIntro = false;
 let isVerse = false;
-;et isPreChorus = false;
+let isPreChorus = false;
 let isChorus = false;
 
 /**
@@ -162,10 +175,15 @@ function draw() {
     }if(isVerse){
         drawVerse();
     }
+    if(isPreChorus)
+    {
+        drawPreChorus();
+    }
     if(isChorus)
     {
         wing();
     }
+   //drawVerse();
     //drawLetters();
 }
 
@@ -207,9 +225,9 @@ let angle = 0;
 let strokeAngle = 0;
 let layerAngle = 0;
 let layerLength = 50;
-let verseIndex = 0;
+let preChorusIndex = 0;
 // Based on Op Art No.3 by Pippin Barr
-function drawVerse() {
+function drawPreChorus() {
     push();
     translate(width / 2, height / 2);
     rotate(angle * 2 + 0.05);
@@ -226,17 +244,13 @@ function drawVerse() {
         const y = 0;
         for (let spoke = 0; spoke < 1; spoke++) {
             push();
-            //stroke(map(spoke, 0, 200, 0, 100))
-            //strokeWeight(map(sin(strokeAngle), -1, 1, 0.5, 5));
-            //line(x, y, x + layerLength, y);
-            //fill(random(360), 100, 100);
             const scale = 0.05; 
             const n = noise(layer * scale, layer * scale, tIntro);
-            fill(map(n, 0.2, 0.8, 100, 360), 50, 100, map(layer, 0, width/layerLength, 0, 1));
+            preChorusIndex % 2 === 0? fill(map(n, 0, 1, 100, 360), 50, 100, map(layer, 0, width/layerLength, 0, 1)):fill(360-map(n, 0, 1, 100, 360), 50, 100, map(layer, 0, width/layerLength, 0, 1)) ;
             //text(symbolsToUse[floor(random(symbolsToUse.length))], spoke, spoke);
             //text('/', x - txtGap * spoke, y - txtGap * spoke);
             //text(langIndex === 0? verseEN[verseIndex]:verseCN[verseIndex], x + txtGap * spoke, y + txtGap * spoke);
-            text(preChorusCN[verseIndex], x + txtGap * spoke, y + txtGap * spoke);
+            text(preChorusCN[preChorusIndex], x + txtGap * spoke, y + txtGap * spoke);
             pop();
             // 200 makes cool spiral, 2 makes cool fan (with spoke = 200)
             rotate(TWO_PI / 0.5);
@@ -332,13 +346,30 @@ function drawIntro()
     introIndex++;
 }
 
+let verseIndex = 1;
+function drawVerse(){
+    push();
+    translate(100,200);
+    textSize(20);
+    for(let i = 0; i < verseIndex && i < verseCN.length; i++)
+    {   
+        console.log("drawing");
+        stroke(color(map(mouseY, 0, height, 0, 360, true), map(mouseX, 0, width, 0, 100, true), 100));
+        noFill();
+        text(verseCN[i], (i+1)*20,  (i+1)*20);
+        text(verseEN[i], (i+1)*40,  (i+1)*40 );
+
+    }
+    pop();
+}
+
 function reset()
 {
-    isIntro = false;
+    //isIntro = false;
     //tvSignal = false; 
     tvTransparency = 1;
-    isVerse = false;
-    verseIndex = 0;
+    //isVerse = false;
+    //verseIndex = 0;
 }
 
 /**
@@ -369,9 +400,13 @@ function keyPressed() {
     }
     if(key === '+')
     {
-        if(isVerse && verseIndex < verseCN.length - 1 )
+        if(isVerse && verseIndex < verseCN.length )
         {
             verseIndex++;
+        }
+        if(isPreChorus && preChorusIndex < preChorusCN.length - 1 )
+        {
+            preChorusIndex++;
         }
         if(isChorus && chorusIndex < chorusCN.length - 1 )
         {
