@@ -150,7 +150,7 @@ let isChorus = false;
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
 async function setup() {
-    createCanvas(800, 800);
+    createCanvas(800, 800).parent("stage");
     angleMode(DEGREES)
     initColors();
     //initMaps();

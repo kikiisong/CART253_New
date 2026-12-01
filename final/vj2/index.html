@@ -19,10 +19,98 @@
 
   <!-- My script(s) -->
   <script src="js/script.js"></script>
+
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #000;
+      color: #fff;
+      font-family: "Courier New", monospace;
+    }
+
+    #layout {
+      display: grid;
+      grid-template-columns: minmax(160px, 1fr) auto minmax(220px, 1fr);
+      height: 100%;
+      align-items: center;
+    }
+
+    #title {
+      padding: 0 24px;
+      font-size: 1.6rem;
+      line-height: 1.4;
+      text-align: left;
+    }
+
+    #title small {
+      display: block;
+      opacity: 0.6;
+      font-size: 1rem;
+    }
+
+    #stage canvas {
+      display: block;
+    }
+
+    #log-panel {
+      padding: 0 24px;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    #log-label {
+      opacity: 0.5;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    #key-log {
+      max-height: 60vh;
+      overflow-y: auto;
+      font-size: 1.5rem;
+      line-height: 1.6;
+      word-break: break-all;
+      white-space: pre-wrap;
+      scrollbar-width: none;
+    }
+
+    #key-log::-webkit-scrollbar { display: none; }
+  </style>
 </head>
 
 <body>
   <!-- HTML would go here if needed. -->
+   <div id="layout">
+    <div id="title">
+      A Rusty Dream - DOUDOU
+    </div>
+
+    <div id="stage"></div>
+
+    <div id="log-panel">
+      <div id="log-label">KEYS TYPED</div>
+      <div id="key-log"></div>
+    </div>
+  </div>
+
+    <script>
+    // Live key recorder
+    const keyLog = document.getElementById("key-log");
+
+    window.addEventListener("keydown", (e) => {
+      if (e.repeat) return;                       // ignore held-key repeats
+      if (e.key.length > 1 && e.key !== "Enter") return;  // skip Shift, Ctrl, etc.
+
+      const shown = e.key === " " ? "␣" : e.key === "Enter" ? "↵" : e.key;
+      keyLog.textContent += shown + " ";
+      keyLog.scrollTop = keyLog.scrollHeight;     // keep the newest keys in view
+    });
+  </script>
 </body>
 
 </html>
