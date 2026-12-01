@@ -14,6 +14,8 @@
 >This repo is to collect & show off my prototyping work in *CART253*.
 
 ## Link
+[Final Presentation](https://docs.google.com/presentation/d/12pVgFhmWTXmKe6SPVP3YQZqsWPETAHtpEEwUMCk2DBc/edit?usp=sharing)
+
 [Current Week Journal](https://github.com/kikiisong/CART253_New/blob/main/journals/20261103.md)
 
 [Reflective Journals](https://github.com/kikiisong/CART253_New/tree/main/journals)
