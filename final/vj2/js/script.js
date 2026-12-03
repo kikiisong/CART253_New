@@ -150,7 +150,6 @@ function drawPreChorus() {
         // draw lyrics line
         text(preChorusCN[preChorusIndex], x, 0);
 
-
         // rotate every layer about 12.57 deg
         rotate(TWO_PI / 0.5);
 
@@ -164,8 +163,11 @@ function drawPreChorus() {
     layerAngle += 0.5;
 }
 
+// time var for noise
 let tx = 0;
+
 let chorusIndex = 0;
+// controls the angle where the sin/cos wave starts
 let wingTime = 0;
 
 function drawChorus() {
@@ -173,22 +175,29 @@ function drawChorus() {
 
     textSize(30);
 
+    // set initial position so the 1st character does not drift too much
     let x = 10;
     let y = 200;
     const scale = 0.05;
     for (let i = 0; i < 30; i++) {
+        // next character at the right of the prev one
         x = x + noise(tx + 0.05) * 10;
+        // each character move along the sin/cos wave
         const a = wingTime + i * 10;
         const n = noise(i * scale, i * scale, tx);
         fill(map(n, 0.2, 0.8, 100, 360), 50, 100);
+        // n to add some variety
         x += map(sin(a), 1, -1, 1, 60) + n * 50;
         y += map(cos(a), 1, -1, -30, 30 + n * 50);
+
+        // draw lyrics line in CN and EN
+        // repeat the line until loop ends
         text(chorusCN[chorusIndex][i % chorusCN[chorusIndex].length], x, y);
         push();
         textSize(20);
         text(chorusEN[chorusIndex][i % chorusEN[chorusIndex].length], x, y + 300);
         pop();
-        // does not effect chorus visuals but will make prechorus rotate faster if also on screen
+        // does not affect chorus visuals but will make prechorus rotate faster if also on screen
         angle += 10;
     }
     pop();
@@ -197,10 +206,14 @@ function drawChorus() {
     tx += 0.001;
 }
 
+// the tv static background
+// can also be used to slow down visuals (due to the number of things on screen I assume)
 function drawTvSignal(transparency = 1) {
     push();
+    // white text
     fill(0, 0, 100, transparency);
     textSize(1)
+    // 2D grid with randomly selected ASCII characters every frame
     for (let i = 0; i < width; i += 2) {
         for (let j = 0; j < height; j += 10) {
             text(symbolsToUse[floor(random(symbolsToUse.length))], i + random(-3, 3), j + random(-3, 3));
@@ -209,36 +222,54 @@ function drawTvSignal(transparency = 1) {
     pop();
 }
 
-let introIndex = 1;
+// how many letters can the draw function access
+let introIndex = 1; 
+// time var for noise (intro & prechorus)
 let tIntro = 0;
 function drawIntro() {
     push();
+    // set initial position so the 1st character does not drift too much
     let letterX = 50;
     let letterY = 20;
     for (let i = 0; i < introIndex && i < introLyrics.length; i++) {
+        
+        // smooth color change
         const scale = 0.05;
         const n = noise(i * scale, i * scale, tIntro);
         fill(map(n, 0.2, 0.8, 100, 360), 50, 100);
+
+        // draw intro lyrics
         textSize(random(10, 20));
         text(introLyrics[i], letterX, letterY);
 
+        // 50/50 chance to go left or right
         letterX = random() < 0.5 ? letterX + n * 50 : letterX - n * 5;
+        // 50/50 chance to go lower or stay
         letterY = random() < 0.5 ? letterY + n * 50 : letterY;
 
+        // increment time
         tIntro += 0.001;
     }
     pop();
+    // increment how many letters can the draw function access
     introIndex++;
 }
 
+// which line to draw
 let verseIndex = 1;
+
+/**
+ * Verse visuals
+ */
 function drawVerse() {
     push();
     translate(100, 200);
     textSize(20);
     for (let i = 0; i < verseIndex && i < verseCN.length; i++) {
+        //mouse position controls the color of text outline
         stroke(color(map(mouseY, 0, height, 0, 360, true), map(mouseX, 0, width, 0, 100, true), 100));
         noFill();
+        // staircase shape
         text(verseCN[i], (i + 1) * 20, (i + 1) * 20);
         text(verseEN[i], (i + 1) * 40, (i + 1) * 40);
 
@@ -251,23 +282,22 @@ function drawVerse() {
  */
 function keyPressed() {
     userStartAudio();
-    // start playing the song when space pressed
-    if (key === ' ') {
+    
+    if (key === ' ') {// start playing the song when space pressed
         song.play();
     }
-    if (key === 't') {
+    if (key === 't') { // tv static on/off
         tvSignal = !tvSignal;
     }
-    //play intro text
-    if (key === 'i') {
+    if (key === 'i') { // intro on/off
         tvTransparency = 0.7;
         introIndex = 1;
         isIntro = !isIntro;
     }
-    if (key === 'v') {
+    if (key === 'v') { // verse on/off
         isVerse = !isVerse;
     }
-    if (key === '+') {
+    if (key === '+') { // next line
         if (isVerse && verseIndex < verseCN.length) {
             verseIndex++;
         }
@@ -278,10 +308,10 @@ function keyPressed() {
             chorusIndex++;
         }
     }
-    if (key === 'p') {
+    if (key === 'p') { // prechorus on/off
         isPreChorus = !isPreChorus;
     }
-    if (key === 'c') {
+    if (key === 'c') { // chorus on/off
         isChorus = !isChorus;
     }
 }
