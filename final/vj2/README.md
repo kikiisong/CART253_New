@@ -2,11 +2,23 @@
 
 Kiki
 
-[View this project online](URL_FOR_THE_RUNNING_PROJECT)
+[View this project online](https://kikiisong.github.io/CART253_New/final/vj2/)
 
 ## Description
 
-This description should help the reader understand what the program is, anything they should know to be able to experience it (controls, special features, etc.), and what the desired user experience is. For example:
+A VJ project for the song A Rusty Dream by DOUDOU.
+
+## How To VJ
+Start after the tv static shows up.
+- Space: start/restart the song
+- t: tv static on/off
+- i: intro on/off
+- v: verse on/off
+- change verse color by moving your mouse
+- p: prechorus on/off
+- c: chorus on/off
+- +: next line (for everything that's on the screen)
+- r: reset lyrics index (for everything that's not on the screen)
 
 ## Attribution
 

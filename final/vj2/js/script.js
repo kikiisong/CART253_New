@@ -269,12 +269,30 @@ function drawVerse() {
         //mouse position controls the color of text outline
         stroke(color(map(mouseY, 0, height, 0, 360, true), map(mouseX, 0, width, 0, 100, true), 100));
         noFill();
+        // draw CN & EN lyrics line
         // staircase shape
         text(verseCN[i], (i + 1) * 20, (i + 1) * 20);
         text(verseEN[i], (i + 1) * 40, (i + 1) * 40);
 
     }
     pop();
+}
+
+// resets lyrics to start
+function reset()
+{
+    if(!isVerse)
+    {
+        verseIndex = 1;
+    }
+    if(!isChorus)
+    {
+        chorusIndex = 0;
+    }
+    if(!isPreChorus)
+    {
+        preChorusIndex = 0;
+    }
 }
 
 /**
@@ -313,5 +331,8 @@ function keyPressed() {
     }
     if (key === 'c') { // chorus on/off
         isChorus = !isChorus;
+    }
+    if (key === 'r') { // reset lyrics that is not on screen
+        reset();
     }
 }
