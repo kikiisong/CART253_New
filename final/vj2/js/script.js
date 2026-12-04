@@ -125,6 +125,9 @@ let angle = 0; // rotation every frame
 let layerAngle = 0; // controls the looping with cos
 let preChorusIndex = 0;
 
+/**
+ * Prechorus visuals
+ */
 // Based on Op Art No.3 by Pippin Barr
 function drawPreChorus() {
     push();
@@ -170,6 +173,9 @@ let chorusIndex = 0;
 // controls the angle where the sin/cos wave starts
 let wingTime = 0;
 
+/**
+ * Chorus visuals
+ */
 function drawChorus() {
     push();
 
@@ -202,6 +208,7 @@ function drawChorus() {
     }
     pop();
 
+    // increament angle and time per frame
     wingTime += 100;
     tx += 0.001;
 }
@@ -226,6 +233,10 @@ function drawTvSignal(transparency = 1) {
 let introIndex = 1; 
 // time var for noise (intro & prechorus)
 let tIntro = 0;
+
+/**
+ * Intro visuals
+ */
 function drawIntro() {
     push();
     // set initial position so the 1st character does not drift too much
@@ -278,7 +289,9 @@ function drawVerse() {
     pop();
 }
 
-// resets lyrics to start
+/**
+ * resets lyrics to start
+ */ 
 function reset()
 {
     if(!isVerse)

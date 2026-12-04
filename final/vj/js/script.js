@@ -2,8 +2,7 @@
  * VJ
  * Kiki
  * 
- * HOW EMBARRASSING! I HAVE NO DESCRIPTION OF MY PROJECT!
- * PLEASE REMOVE A GRADE FROM MY WORK IF IT'S GRADED!
+ * Experiments before coming up with the A Rusty Dream project
  */
 
 "use strict";
@@ -39,8 +38,19 @@ function draw() {
     //letterBlink();
     //rainbowBlink();
     //mouseSpreadColor();
-    clouds();
+    ///clouds();
     //rain();
+
+    if (keyIsPressed) {
+        switch (key) {
+            case '1': rain(); break;
+            case '2': virusSpread(); break;
+            case '3': letterBlink(); break;
+            case '4': rainbowBlink(); break;
+            case '5': mouseSpreadColor(); break;
+            case '6': clouds(); break;
+        }
+    }
     drawLetters();
 }
 
@@ -129,7 +139,7 @@ function rainbowBlink() {
     pop();
 }
 
-function mouseColor() {
+/*function mouseColor() {
     push();
     for (let i = 0; i < asciiMap.length; i++) {
         for (let j = 0; j < asciiMap[i].length; j++) {
@@ -137,7 +147,7 @@ function mouseColor() {
         }
     }
     pop();
-}
+}*/
 
 function mouseSpreadColor() {
     push();
@@ -186,6 +196,17 @@ function rain() {
     }
 }
 
-  //to do: use trig
-  //to do: move the grid + 3d effect
-//note: 1 input make it back to initial simple = update everyframe
+function keyPressed() {
+    const k = key.toLowerCase(); 
+    if (effects[k]) {
+        resetMaps();
+        activeKey = k;
+    }
+}
+
+function keyReleased() {
+    if (key.toLowerCase() === activeKey) {
+        activeKey = null;
+        resetMaps();
+    }
+}
