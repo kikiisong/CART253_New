@@ -22,6 +22,7 @@ Start after the tv static shows up.
 
 ## Attribution
 
+> - Some visuals are based on Op Art by Pippin Barr.
 > - Song used is A Rusty Dream by DOUDOU
 > - This project uses [p5.js](https://p5js.org).
 

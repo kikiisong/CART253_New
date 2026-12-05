@@ -2,14 +2,19 @@
 
 Kiki
 
-[View this project online](URL_FOR_THE_RUNNING_PROJECT)
+[View this project online](https://kikiisong.github.io/CART253_New/final/vj/)
 
 ## Description
 
-Experiments before coming up with the A Rusty Dream project.
+Experiments before coming up with the A Rusty Dream project. I added key control so it's easier to interact with.
+
+Try pressing 1-6. Each key corresponds to a visual pattern and a sound. Hold a key to see continuous visual effects for some.
+
+Put on a drumless piece of music and you can DJ+VJ a bit. I tried it with some classical music hehe.
 
 ## Attribution
 
+> - Some visuals are based on Op Art by Pippin Barr.
 > - Beats from [99Sounds](https://99sounds.org/)' 99 Drum Samples
 > - This project uses [p5.js](https://p5js.org).
 
