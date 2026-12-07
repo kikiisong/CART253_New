@@ -21,10 +21,16 @@ Journal: [Week 1](https://github.com/kikiisong/CART253_New/blob/main/journals/20
 
 ![vj2](images/prechorus.gif)
 
-[Page](https://kikiisong.github.io/CART253_New/prototypes/arrays/cafe/) | 
-[Repo](https://github.com/kikiisong/CART253_New/tree/main/prototypes/arrays/cafe)
+[Page](https://kikiisong.github.io/CART253_New/final/vj2/) | 
+[Repo](https://github.com/kikiisong/CART253_New/tree/main/final/vj2)
+
+
+### ASCII Grid
 
 ![vj](images/rainbow-clouds.gif)
+
+[Page](https://kikiisong.github.io/CART253_New/final/vj/) | 
+[Repo](https://github.com/kikiisong/CART253_New/tree/main/final/vj)
 
 ## Link
 [Final Presentation](https://docs.google.com/presentation/d/12pVgFhmWTXmKe6SPVP3YQZqsWPETAHtpEEwUMCk2DBc/edit?usp=sharing)
