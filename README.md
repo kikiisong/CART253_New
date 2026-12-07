@@ -13,6 +13,19 @@
 
 >This repo is to collect & show off my prototyping work in *CART253*.
 
+## Final Project
+
+Journal: [Week 1](https://github.com/kikiisong/CART253_New/blob/main/journals/20261117.md) | [Week 2](https://github.com/kikiisong/CART253_New/blob/main/journals/20261124.md) | [Week 3](https://github.com/kikiisong/CART253_New/blob/main/journals/20261201.md) | [Week 4](https://github.com/kikiisong/CART253_New/blob/main/journals/20261208.md)
+
+### A Rusty Dream
+
+![vj2](images/prechorus.gif)
+
+[Page](https://kikiisong.github.io/CART253_New/prototypes/arrays/cafe/) | 
+[Repo](https://github.com/kikiisong/CART253_New/tree/main/prototypes/arrays/cafe)
+
+![vj](images/rainbow-clouds.gif)
+
 ## Link
 [Final Presentation](https://docs.google.com/presentation/d/12pVgFhmWTXmKe6SPVP3YQZqsWPETAHtpEEwUMCk2DBc/edit?usp=sharing)
 
